@@ -6,6 +6,10 @@ import CreateProfile from "@/components/Form";
 import CreateJob from "@/components/CreateJob";
 import CreateBlog from "@/components/CreateStory";
 import { useRouter } from "next/navigation";
+import SkillsCard from "@/components/skillsCard";
+import ExperienceCard from "@/components/expCard";
+import CertificationsCard from "@/components/certificateCard";
+import AchievementsCard from "@/components/achievementCard";
 
 export default function Dashboard() {
   const [user, setUser] = useState<any>(null);
@@ -87,6 +91,7 @@ export default function Dashboard() {
             {profile.skills || "No skills added yet"}
           </p>
         </div>
+        
 
         {/* EDUCATION */}
         <div className="bg-white rounded-2xl shadow p-5">
@@ -97,6 +102,12 @@ export default function Dashboard() {
             {profile.education || "No education info"}
           </p>
         </div>
+        <ExperienceCard userId={user?.id}
+  initialValue={profile.experience} />
+  <CertificationsCard userId={user?.id}
+  initialValue={profile.certifications} />
+  <AchievementsCard userId={user?.id}
+  initialValue={profile.achievements} />
 
         {/* QUICK ACTIONS */}
         <div className="bg-white rounded-2xl shadow p-5">
@@ -120,14 +131,7 @@ export default function Dashboard() {
         </div>
 
         {/* ACTIVITY (placeholder for future) */}
-        <div className="bg-white rounded-2xl shadow p-5">
-          <h2 className="text-lg font-semibold text-pink-600">
-            📊 Achievements
-          </h2>
-          <p className="text-gray-500 mt-2">
-            Your achievements will appear here
-          </p>
-        </div>
+        
       </div>
       {/* CREATE CONTENT SECTION */}
 <div className="mt-10 grid md:grid-cols-2 gap-6">

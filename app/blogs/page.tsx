@@ -2,13 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import Convo from "@/components/Convo";
 
 export default function BlogsPage() {
   const [blogs, setBlogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<any>(null);
 
   useEffect(() => {
-    const fetchBlogs = async () => {
+    const fetchData = async () => {
+      // 🔥 GET USER
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      setUser(user);
+
+      // 🔥 GET BLOGS
       const { data, error } = await supabase
         .from("blogs")
         .select(`
@@ -20,11 +30,11 @@ export default function BlogsPage() {
         `)
         .order("created_at", { ascending: false });
 
-      if (!error) setBlogs(data);
+      if (!error) setBlogs(data || []);
       setLoading(false);
     };
 
-    fetchBlogs();
+    fetchData();
   }, []);
 
   if (loading) {
@@ -37,7 +47,7 @@ export default function BlogsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 py-10 px-4">
-      
+
       {/* HEADER */}
       <h1 className="text-3xl font-bold text-center text-pink-600">
         🌸 Stories & Blogs
@@ -54,7 +64,7 @@ export default function BlogsPage() {
             key={blog.id}
             className="bg-white rounded-3xl shadow-lg overflow-hidden"
           >
-            
+
             {/* IMAGE */}
             {blog.image_url && (
               <img
@@ -65,7 +75,7 @@ export default function BlogsPage() {
 
             {/* CONTENT */}
             <div className="p-6">
-              
+
               {/* CREATOR */}
               <div className="flex items-center gap-3 mb-4">
                 <img
@@ -94,6 +104,13 @@ export default function BlogsPage() {
               <p className="text-xs text-gray-400 mt-4">
                 Posted recently
               </p>
+
+              {/* 💬 COMMENTS COMPONENT */}
+              <Convo
+                blogId={blog.id}
+                userId={user?.id}
+              />
+
             </div>
           </div>
         ))}
